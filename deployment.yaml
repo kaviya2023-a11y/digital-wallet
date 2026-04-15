@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: wallet-app
+
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: wallet-app
+
+  template:
+    metadata:
+      labels:
+        app: wallet-app
+
+    spec:
+      containers:
+        - name: wallet-app
+          image: yourdockerhubusername/digital-wallet:latest
+          ports:
+            - containerPort: 8080
